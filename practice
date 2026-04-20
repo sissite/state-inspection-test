@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Virginia State Inspection Practice Test</title>
+<style>
+body { font-family: Arial; background:#f4f7fb; margin:0; }
+.container { max-width:900px; margin:auto; padding:20px; }
+.card { background:white; padding:20px; border-radius:12px; margin-bottom:15px; box-shadow:0 4px 12px rgba(0,0,0,0.08);} 
+h2 { margin-top:0; }
+button { padding:10px 15px; border:none; border-radius:8px; cursor:pointer; }
+.primary { background:#2563eb; color:white; }
+.feedback { margin-top:10px; font-weight:bold; }
+.correct { color:green; }
+.incorrect { color:red; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<h1>Virginia State Inspection Practice Test</h1>
+<p>This practice test helps you prepare for the inspector exam by checking your knowledge and explaining correct answers.</p>
+
+<div class="card">
+<h2>Question 1: Tire Tread Depth</h2>
+<p>What is the minimum legal tread depth in Virginia?</p>
+<select id="q1">
+<option value="">Select</option>
+<option value="1">1/32 inch</option>
+<option value="2">2/32 inch</option>
+<option value="3">3/32 inch</option>
+</select>
+<div id="f1" class="feedback"></div>
+</div>
+
+<div class="card">
+<h2>Question 2: Brake Condition</h2>
+<p>If brake pads are worn below safe limits, what is the correct inspection result?</p>
+<select id="q2">
+<option value="">Select</option>
+<option value="pass">Pass</option>
+<option value="reject">Reject</option>
+</select>
+<div id="f2" class="feedback"></div>
+</div>
+
+<div class="card">
+<h2>Question 3: Windshield</h2>
+<p>A crack obstructs the driver’s view. What should happen?</p>
+<select id="q3">
+<option value="">Select</option>
+<option value="pass">Pass</option>
+<option value="reject">Reject</option>
+</select>
+<div id="f3" class="feedback"></div>
+</div>
+
+<div class="card">
+<h2>Question 4: Lights</h2>
+<p>A brake light is not working. What is the correct action?</p>
+<select id="q4">
+<option value="">Select</option>
+<option value="pass">Pass</option>
+<option value="reject">Reject</option>
+</select>
+<div id="f4" class="feedback"></div>
+</div>
+
+<div class="card">
+<h2>Question 5: Final Decision</h2>
+<p>If a vehicle has multiple safety issues, what is the correct outcome?</p>
+<select id="q5">
+<option value="">Select</option>
+<option value="pass">Pass</option>
+<option value="reject">Reject</option>
+</select>
+<div id="f5" class="feedback"></div>
+</div>
+
+<button class="primary" onclick="gradeTest()">Check Answers</button>
+
+<div id="score" style="margin-top:20px; font-size:20px; font-weight:bold;"></div>
+
+</div>
+
+<script>
+function gradeTest(){
+let score = 0;
+
+if(document.getElementById('q1').value == '2'){
+score++; document.getElementById('f1').innerHTML = "Correct – Minimum is 2/32 inch";
+}else{
+document.getElementById('f1').innerHTML = "Incorrect – The correct answer is 2/32 inch";
+}
+
+if(document.getElementById('q2').value == 'reject'){
+score++; document.getElementById('f2').innerHTML = "Correct – Unsafe brakes = reject";
+}else{
+document.getElementById('f2').innerHTML = "Incorrect – Worn brakes must be rejected";
+}
+
+if(document.getElementById('q3').value == 'reject'){
+score++; document.getElementById('f3').innerHTML = "Correct – Obstructed view = reject";
+}else{
+document.getElementById('f3').innerHTML = "Incorrect – This is a rejection condition";
+}
+
+if(document.getElementById('q4').value == 'reject'){
+score++; document.getElementById('f4').innerHTML = "Correct – All lights must function";
+}else{
+document.getElementById('f4').innerHTML = "Incorrect – Non-working brake light = reject";
+}
+
+if(document.getElementById('q5').value == 'reject'){
+score++; document.getElementById('f5').innerHTML = "Correct – Multiple issues require rejection";
+}else{
+document.getElementById('f5').innerHTML = "Incorrect – Vehicle should be rejected";
+}
+
+document.getElementById('score').innerHTML = "Score: " + score + " / 5";
+}
+</script>
+
+</body>
+</html>
